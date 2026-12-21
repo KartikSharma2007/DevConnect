@@ -1,0 +1,11 @@
+# Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!**/.env.example
+
+node_modules/
