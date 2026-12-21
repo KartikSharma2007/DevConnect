@@ -2,7 +2,6 @@ from rest_framework import generics, permissions, status
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
-from django.http import Http404
 from django.db import models
 from django.db.models import Q
 from .models import Project, ProjectMember, ProjectInvitation, ProjectJoinRequest, Task
@@ -230,24 +229,10 @@ class ProjectMemberListView(generics.ListAPIView):
 
     def get_queryset(self):
         project_id = self.kwargs['project_id']
-        project = get_object_or_404(
-            Project.objects.select_related('owner__profile'),
-            id=project_id,
-        )
-        viewer = self.request.user
-        if viewer.is_authenticated and are_users_blocked(viewer, project.owner):
-            raise Http404
-
-        owner_profile = getattr(project.owner, 'profile', None)
-        can_view = viewer == project.owner or can_view_projects(viewer, owner_profile)
-        is_member = viewer.is_authenticated and ProjectMember.objects.filter(
-            project=project,
-            user=viewer,
-        ).exists()
-        if not can_view and not is_member:
-            raise Http404
-
-        queryset = ProjectMember.objects.filter(project=project).select_related('user').order_by('joined_at', 'pk')
+        project = get_object_or_404(Project, id=project_id)
+        if are_users_blocked(self.request.user, project.owner):
+            return ProjectMember.objects.none()
+        queryset = ProjectMember.objects.filter(project=project).select_related('user')
 
         # Search in username if provided
         search = self.request.query_params.get('search', None)

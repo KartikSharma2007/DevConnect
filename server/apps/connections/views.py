@@ -111,11 +111,6 @@ class ConnectionCreateView(generics.CreateAPIView):
         # Check connection request permission
         can_send, reason = can_send_connection_request(sender, receiver)
         if not can_send:
-            if reason == 'not_connected':
-                return Response(
-                    {'error': 'You need a mutual connection to send a request to this user.'},
-                    status=status.HTTP_403_FORBIDDEN
-                )
             if reason == 'connection_requests_disabled':
                 return Response(
                     {'error': 'This user is not accepting connection requests at this time.'},

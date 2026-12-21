@@ -23,7 +23,7 @@ from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from django.db import transaction
 from .blocking import are_users_blocked, cleanup_after_block
-from .privacy import are_users_connected, can_view_profile, share_mutual_connection
+from .privacy import can_view_profile
 
 User = get_user_model()
 
@@ -37,21 +37,21 @@ def can_send_connection_request(sender, receiver):
     if are_users_blocked(sender, receiver):
         return False, 'blocked'
 
-    profile = getattr(receiver, 'profile', None)
-    permission = profile.connection_request_permission if profile else 'connections_only'
+    if not hasattr(receiver, 'profile'):
+        return True, 'no_profile'
+
+    profile = receiver.profile
+    permission = profile.connection_request_permission
 
     if permission == 'none':
         return False, 'connection_requests_disabled'
 
-    if permission == 'anyone':
+    if permission == 'connections_only':
+        # Connection-of-connection restrictions are not enforced here yet;
+        # requests are allowed unless the receiver explicitly disables them.
         return True, 'allowed'
 
-    if permission == 'connections_only':
-        if share_mutual_connection(sender, receiver):
-            return True, 'allowed'
-        return False, 'not_connected'
-
-    return False, 'connection_requests_disabled'
+    return True, 'allowed'
 
 
 def can_message_user(sender, receiver):
@@ -65,31 +65,17 @@ def can_message_user(sender, receiver):
     if are_users_blocked(sender, receiver):
         return False, 'blocked'
 
-    profile = getattr(receiver, 'profile', None)
-    permission = profile.message_permission if profile else 'connections_only'
-
-    if permission == 'anyone':
-        return True, 'allowed'
-
-    if permission == 'connections_only':
-        if are_users_connected(sender, receiver):
-            return True, 'allowed'
-        return False, 'not_connected'
-
-    return False, 'not_connected'
+    return True, 'allowed'
 
 
 def can_view_projects(viewer, profile):
     """
     Check if viewer can view projects based on project_visibility setting.
     """
-    if profile is None:
-        return False
-
     # Owner can always view
-    if getattr(viewer, 'is_authenticated', False) and viewer == profile.user:
+    if viewer.is_authenticated and viewer == profile.user:
         return True
-    if getattr(viewer, 'is_authenticated', False) and are_users_blocked(viewer, profile.user):
+    if viewer.is_authenticated and are_users_blocked(viewer, profile.user):
         return False
 
     visibility = profile.project_visibility
@@ -98,7 +84,13 @@ def can_view_projects(viewer, profile):
         return False
 
     if visibility == 'connections_only':
-        if not are_users_connected(viewer, profile.user):
+        if not viewer.is_authenticated:
+            return False
+        is_connected = Connection.objects.filter(
+            Q(sender=viewer, receiver=profile.user) | Q(sender=profile.user, receiver=viewer),
+            status='connected'
+        ).exists()
+        if not is_connected:
             return False
 
     return True

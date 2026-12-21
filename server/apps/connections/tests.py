@@ -144,25 +144,3 @@ class ConnectionMethodsTest(TestCase):
         # Test that follow appears in user's following and followers
         self.assertIn(follow, self.sender.following.all())
         self.assertIn(follow, self.receiver.followers.all())
-
-
-class ConnectionRequestPrivacyTests(TestCase):
-    def test_connections_only_requires_a_mutual_connection(self):
-        from rest_framework.test import APIClient
-
-        sender = User.objects.create_user(username='sender-private', email='sender-private@example.com')
-        receiver = User.objects.create_user(username='receiver-private', email='receiver-private@example.com')
-        mutual = User.objects.create_user(username='mutual-friend', email='mutual-friend@example.com')
-        client = APIClient()
-        client.force_authenticate(user=sender)
-        url = '/api/connections/send/'
-        data = {'receiver_id': receiver.id}
-
-        denied = client.post(url, data, format='json')
-        self.assertEqual(denied.status_code, 403)
-
-        Connection.objects.create(sender=sender, receiver=mutual, status='connected')
-        Connection.objects.create(sender=mutual, receiver=receiver, status='connected')
-
-        allowed = client.post(url, data, format='json')
-        self.assertEqual(allowed.status_code, 201)

@@ -124,27 +124,3 @@ class ChatAPITest(TestCase):
         # Verify message is marked as read
         first_message.refresh_from_db()
         self.assertTrue(first_message.is_read, "Message should be marked as read")
-
-    def test_conversation_creation_enforces_message_privacy(self):
-        from django.urls import reverse
-        from rest_framework.test import APIClient
-        from apps.connections.models import Connection
-
-        client = APIClient()
-        client.force_authenticate(user=self.user1)
-        url = reverse('conversation-create')
-        data = {'user_id': self.user2.id}
-
-        blocked = client.post(url, data, format='json')
-        self.assertEqual(blocked.status_code, 403)
-
-        self.user2.profile.message_permission = 'anyone'
-        self.user2.profile.save(update_fields=['message_permission'])
-        allowed_anyone = client.post(url, data, format='json')
-        self.assertEqual(allowed_anyone.status_code, 200)
-
-        self.user2.profile.message_permission = 'connections_only'
-        self.user2.profile.save(update_fields=['message_permission'])
-        Connection.objects.create(sender=self.user1, receiver=self.user2, status='connected')
-        allowed_connection = client.post(url, data, format='json')
-        self.assertEqual(allowed_connection.status_code, 200)

@@ -2,7 +2,6 @@ from django.db.models import Q
 from apps.connections.models import Connection
 from .blocking import are_users_blocked
 
-
 def are_users_connected(user_a, user_b):
     if not getattr(user_a, 'is_authenticated', False) or not getattr(user_b, 'is_authenticated', False):
         return False
