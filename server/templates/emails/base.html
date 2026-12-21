@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>{{ heading }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eef2f6;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  {# hidden preview text shown next to the subject in inboxes #}
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">{{ preheader }}</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef2f6;">
+    <tr>
+      <td align="center" style="padding:36px 14px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;">
+
+          <!-- Main Card Container -->
+          <tr>
+            <td style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px -5px rgba(15,23,42,0.08),0 8px 10px -6px rgba(15,23,42,0.04);">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+                <!-- Top Gradient Accent Strip -->
+                <tr>
+                  <td style="height:5px;background:#08A6B8;background-image:linear-gradient(90deg,#22d3ee 0%,#08A6B8 45%,#6366f1 100%);font-size:0;line-height:0;">&nbsp;</td>
+                </tr>
+
+                <!-- Sleek Dark Brand Header -->
+                <tr>
+                  <td style="padding:26px 32px;background-color:#0b1120;background-image:linear-gradient(135deg,#0b1120 0%,#131c31 60%,#1a1f4b 100%);">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="left" valign="middle" style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:23px;font-weight:800;letter-spacing:-0.4px;color:#ffffff;">
+                          <span style="display:inline-block;padding:6px 12px;margin-right:10px;border-radius:10px;background-color:#1e293b;border:1px solid #334155;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:15px;font-weight:700;color:#22d3ee;vertical-align:middle;">&lt;/&gt;</span>
+                          <span style="vertical-align:middle;">Dev<span style="color:#22d3ee;">Connect</span></span>
+                        </td>
+                        <td align="right" valign="middle" style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#94a3b8;">
+                          Developer Platform
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Main Body Content -->
+                <tr>
+                  <td style="padding:36px 32px 32px 32px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#334155;">
+
+                    <!-- Heading -->
+                    <h1 style="margin:0 0 18px 0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-0.5px;color:#0f172a;">
+                      {{ heading }}
+                    </h1>
+
+                    <!-- Paragraphs -->
+                    {% for p in paragraphs %}
+                    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.7;color:#475569;">
+                      {{ p }}
+                    </p>
+                    {% endfor %}
+
+                    <!-- Details Card -->
+                    {% if details %}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 24px 0;background-color:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #08A6B8;border-radius:12px;overflow:hidden;">
+                      {% for label, value in details %}
+                      <tr>
+                        <td style="padding:12px 16px;font-size:13px;font-weight:500;color:#64748b;width:38%;{% if not forloop.last %}border-bottom:1px solid #e2e8f0;{% endif %}">
+                          {{ label }}
+                        </td>
+                        <td style="padding:12px 16px;font-size:13px;font-weight:700;color:#0f172a;{% if not forloop.last %}border-bottom:1px solid #e2e8f0;{% endif %}">
+                          {{ value }}
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </table>
+                    {% endif %}
+
+                    <!-- Primary Action Button -->
+                    {% if button %}
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 22px 0;">
+                      <tr>
+                        <td align="center" style="border-radius:12px;background:#08A6B8;background-image:linear-gradient(90deg,#08A6B8 0%,#0ea5e9 100%);box-shadow:0 4px 12px rgba(8,166,184,0.28);">
+                          <a href="{{ button.url }}" target="_blank" rel="noopener"
+                             style="display:inline-block;padding:15px 34px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:0.1px;color:#ffffff;text-decoration:none;border-radius:12px;">
+                            {{ button.text }} &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Fallback Link Box -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 10px 0;background-color:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;">
+                      <tr>
+                        <td style="padding:12px 14px;font-size:12px;line-height:1.55;color:#64748b;">
+                          <strong style="color:#475569;">Button not working?</strong> Copy and paste this link into your browser:<br>
+                          <a href="{{ button.url }}" style="color:#0891b2;text-decoration:none;word-break:break-all;">{{ button.url }}</a>
+                        </td>
+                      </tr>
+                    </table>
+                    {% endif %}
+
+                    <!-- Footer Note -->
+                    {% if note %}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                      <tr>
+                        <td style="padding-top:18px;border-top:1px solid #e2e8f0;font-size:13px;line-height:1.6;color:#64748b;">
+                          {{ note }}
+                        </td>
+                      </tr>
+                    </table>
+                    {% endif %}
+
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Email Footer -->
+          <tr>
+            <td style="padding:22px 12px 0 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.65;color:#94a3b8;text-align:center;">
+              {% if to_email %}
+              This email was sent to <span style="color:#64748b;font-weight:500;">{{ to_email }}</span> because of activity on your DevConnect account.<br>
+              {% endif %}
+              &copy; {{ year }} <strong style="color:#64748b;font-weight:600;">DevConnect</strong> &middot;
+              <a href="{{ site_url }}" style="color:#0891b2;text-decoration:none;">{{ site_url }}</a>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

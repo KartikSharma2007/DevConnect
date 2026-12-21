@@ -1,0 +1,25 @@
+Hello {{ user.username }},
+
+{% if is_new_device %}
+We detected a new login to your DevConnect account from a device you haven't used before.
+{% else %}
+We detected a login to your DevConnect account.
+{% endif %}
+
+Login details:
+- Device: {{ device_name }}
+- Location: {{ location }}
+- IP Address: {{ ip_address }}
+- Time: {{ login_time|date:"F j, Y" }} at {{ login_time|time:"g:i A" }}
+
+{% if is_new_device %}
+If this was you, you can ignore this email. If you don't recognize this activity, please secure your account immediately by changing your password and reviewing your active sessions in Security Settings.
+{% else %}
+If this wasn't you, please secure your account immediately by changing your password and reviewing your active sessions in Security Settings.
+{% endif %}
+
+You can review your login activity and active sessions at:
+{{ site_url }}/settings/security
+
+Stay safe,
+The DevConnect Team
