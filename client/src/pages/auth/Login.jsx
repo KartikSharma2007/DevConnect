@@ -148,6 +148,7 @@ const Login = () => {
     if (result.payload?.code === '2fa_expired') { setChallenge(null); setCode(''); }
   };
   const alertAnimation = useAnimationControls();
+  const reduce = useReducedMotion(); // must be declared before the effect below that reads it
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -257,8 +258,6 @@ const Login = () => {
       }
     }
   };
-
-  const reduce = useReducedMotion();
 
   return (
     <div className="dc-fresh flex min-h-screen bg-white">

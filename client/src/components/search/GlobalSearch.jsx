@@ -558,7 +558,7 @@ export const GlobalSearchTrigger = ({ search, refs, variant = 'desktop', compact
   }
 
   return (
-    <div ref={desktopRef} className={`relative hidden shrink-0 md:block ${compact ? 'w-44 xl:w-56' : 'w-full max-w-[420px]'}`}>
+    <div ref={desktopRef} className={`relative hidden shrink-0 md:block ${compact ? 'w-48 xl:w-64' : 'w-[clamp(300px,40vw,560px)]'}`}>
       <div className={`flex h-10 items-center gap-2.5 rounded-xl border border-transparent bg-slate-100 px-3.5 text-sm text-slate-600 transition-colors focus-within:border-brand/30 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-light dark:bg-slate-800 dark:text-slate-200 dark:focus-within:border-cyan-400/40 dark:focus-within:bg-slate-900 dark:focus-within:ring-cyan-400/10 ${
         searchState.open ? 'border-brand/30 bg-white ring-4 ring-brand-light dark:border-cyan-400/30 dark:bg-slate-900 dark:ring-cyan-400/10' : 'hover:bg-slate-200 dark:hover:bg-slate-700'
       }`}>
